@@ -6,6 +6,7 @@ Each release has a section. The newest release is first.
 
 ### Added
 
+- Add Chapter 2 of Volume 8, on the trace formula for GL(2) and the global Jacquet-Langlands correspondence: the adelic quotients, the theorem of Fujisaki, a simple trace formula, the matching of orbital integrals, the comparison and the theorem of Eichler on Brandt matrices.
 - Start Volume 8, The trace formula, with Chapter 1 on the Selberg trace formula for compact quotients.
 
 - Fix the format of EDITION, so the build workflow reads the version and checks out the map.
