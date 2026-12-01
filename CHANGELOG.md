@@ -6,6 +6,11 @@ Each release has a section. The newest release is first.
 
 ### Added
 
+- Add Chapter 7 of Volume 8, on the first steps towards stabilization: stable conjugacy, kappa-orbital integrals, endoscopy and transfer for SL(2), the fundamental lemma for the unit element of SL(2), the stabilization of the regular elliptic part and the multiplicity formula of Labesse and Langlands.
+- Add Chapter 6 of Volume 8, on cyclic base change for GL(2): the norm map, the fundamental lemma for the unit element, the simple twisted trace formula, local and global base change, and the theorem of Langlands and Tunnell.
+- Add Chapter 5 of Volume 8, on the invariant trace formula: the invariant distributions, the invariant trace formula, the case of PGL(2), the simple trace formula of Deligne and Kazhdan, and applications to GL(n).
+- Add Chapter 4 of Volume 8, on the trace formula of Arthur for a reductive group: parabolic subgroups, the combinatorial lemmas, the modified kernel, the coarse expansions, the polynomial in T and the weighted orbital integrals.
+- Update the introduction of Volume 8 for Chapters 4 to 7, and state what the Lean project formalizes of the volume.
 - Add Chapter 3 of Volume 8, on the trace formula of Arthur for GL(2): Eisenstein series and their constant terms, the spectral decomposition, the truncation operator and the relation of Maass and Selberg, the geometric and spectral sides of the truncated kernel, and Selberg's trace formula and Weyl's law for the modular surface.
 - Add Chapter 2 of Volume 8, on the trace formula for GL(2) and the global Jacquet-Langlands correspondence: the adelic quotients, the theorem of Fujisaki, a simple trace formula, the matching of orbital integrals, the comparison and the theorem of Eichler on Brandt matrices.
 - Start Volume 8, The trace formula, with Chapter 1 on the Selberg trace formula for compact quotients.
