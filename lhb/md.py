@@ -18,7 +18,7 @@ KINDS = "Definition|Theorem|Proposition|Lemma|Corollary|Example|Counterexample|R
 _FENCE = re.compile(r"^(`{3,}|~{3,})")
 _MATH = re.compile(r"\$\$.*?\$\$|(?<![\\$])\$[^$\n]+\$", re.S)
 _LINK = re.compile(r"(?<!!)\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)\s]+)\)")
-_STMT = re.compile(r"^\*\*(" + KINDS + r")((?: [a-z]+)?)(?: [0-9]+(?:\.[0-9]+)*)?((?: \((?:[^()]|\([^()]*\))*\))?)\.\*\*")
+_STMT = re.compile(r"^\*\*(" + KINDS + r")((?: [a-z]+)?)(?: [0-9]+(?:\.[0-9]+)*)?((?: \((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))?)\.\*\*")
 # Node: LG0000000A · Lean: `Langlands.foo` (status: proved)
 NODE = re.compile(r"^Node:\s*(\S+?)(?:\s*·\s*(.*?))?(?:\s*\(status: [a-z-]+\))?\s*$")
 

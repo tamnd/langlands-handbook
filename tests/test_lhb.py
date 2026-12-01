@@ -141,6 +141,12 @@ class TestNumber(Tmp):
         with redirect_stdout(io.StringIO()):
             self.assertEqual(number.run(load(self.content), write=True), [])   # a second run changes nothing
 
+    def test_nested_parentheses(self):
+        from lhb.md import _STMT
+        m = _STMT.match(r"**Definition 1.5.36 (the oldspace of $S_k(\Gamma_0(N))$).** Let $N \ge 1$.")
+        self.assertIsNotNone(m)
+        self.assertEqual(m.group(3), r" (the oldspace of $S_k(\Gamma_0(N))$)")
+
     def test_dry_run(self):
         with redirect_stdout(io.StringIO()):
             changed = number.run(load(self.content), write=False)
