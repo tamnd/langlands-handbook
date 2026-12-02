@@ -4,6 +4,10 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+### Changed
+
+- Volume 1, Chapter 1 checked: Exercise 1 now uses a polynomial that is Eisenstein at 3, the sources of five sections now cite [Neu99], and the proofs of Proposition 1.1.1, Theorem 1.4.1, Theorem 1.4.6 and Theorem 1.5.4 have the missing steps.
+
 ## v0.5.4 (2026-12-02)
 
 ### Added
