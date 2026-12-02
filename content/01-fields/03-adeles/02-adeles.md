@@ -2,7 +2,7 @@
 title: Adeles
 nodes: []
 sources: [CF67, Neu99]
-status: drafted
+status: checked
 drafted_by: writer
 reviewed_by: []
 ---
@@ -32,7 +32,7 @@ For $F = \mathbb{Q}$ this is $\hat{\mathbb{Z}} = \prod_p \mathbb{Z}_p$.
 $$\mathbb{A}_\mathbb{Q} / \mathbb{Q} \cong (\mathbb{R} \times \hat{\mathbb{Z}}) / \mathbb{Z}$$
 is compact.
 
-Lean: not stated yet
+Lean: `Langlands.Modular.exists_rat_sub_isIntegralAdele`, for the existence of $x$ at the finite places
 
 *Proof.* Let $a = (a_\infty, (a_p)_p)$, and let $S$ be the finite set of primes $p$ with $a_p \notin \mathbb{Z}_p$. For $p \in S$, the expansion of Example 2.2.2 gives $r_p \in \mathbb{Z}[1/p]$ with $a_p - r_p \in \mathbb{Z}_p$: take for $r_p$ the sum of the terms with negative exponents. For a prime $\ell \ne p$, the number $r_p$ lies in $\mathbb{Z}_\ell$. Let $r = \sum_{p \in S} r_p \in \mathbb{Q}$. Then $a_p - r \in \mathbb{Z}_p$ for all $p$. Let $m$ be the integer part of $a_\infty - r$, and put $x = r + m$. Then $y = a - x$ has $y_\infty \in [0, 1)$ and $y_p \in \mathbb{Z}_p$ for all $p$. A rational number in $\mathbb{Z}_p$ for all $p$ is an integer, so $\mathbb{Q} \cap (\mathbb{R} \times \hat{\mathbb{Z}}) = \mathbb{Z}$, and an integer in $[0, 1)$ is 0. This gives uniqueness. The open set $(-1, 1) \times \hat{\mathbb{Z}}$ meets $\mathbb{Q}$ only in $0$, so $\mathbb{Q}$ is discrete. The quotient is the image of the compact set $[0, 1] \times \hat{\mathbb{Z}}$. $\square$
 
@@ -62,7 +62,7 @@ Lean: not stated yet
 
 *Proof.* The second equality holds because an element of $F$ that lies in $\mathcal{O}_v$ for all finite $v$ lies in $\mathcal{O}_F$. For the first, let $a \in \mathbb{A}_F$. There is a positive integer $d$ with $d a_v \in \mathcal{O}_v$ for all finite $v$. Let $T$ be the finite set of finite places $v$ with $v(d) > 0$. By Proposition 1.2.5,
 $$\mathcal{O}_F / d\mathcal{O}_F \cong \prod_{v \in T} \mathcal{O}_v / d \mathcal{O}_v,$$
-so there is $y \in \mathcal{O}_F$ with $y \equiv d a_v \pmod{d \mathcal{O}_v}$ for all $v \in T$. Put $x = y / d \in F$. For $v \in T$, $a_v - x = (d a_v - y)/d \in \mathcal{O}_v$. For finite $v \notin T$, $d$ is a unit in $\mathcal{O}_v$, so $a_v$ and $x$ are in $\mathcal{O}_v$. Thus $a - x \in F_\infty \times \hat{\mathcal{O}}_F$. The last claim follows from the first two: each class of $\mathbb{A}_F / F$ meets $F_\infty \times \hat{\mathcal{O}}_F$ in exactly one class modulo $\mathcal{O}_F$, and $\mathcal{O}_F$ acts only on the first factor. $\square$
+so there is $y \in \mathcal{O}_F$ with $y \equiv d a_v \pmod{d \mathcal{O}_v}$ for all $v \in T$. Put $x = y / d \in F$. For $v \in T$, $a_v - x = (d a_v - y)/d \in \mathcal{O}_v$. For finite $v \notin T$, $d$ is a unit in $\mathcal{O}_v$, so $a_v$ and $x$ are in $\mathcal{O}_v$. Thus $a - x \in F_\infty \times \hat{\mathcal{O}}_F$. The last claim follows from the first two. Each class of $\mathbb{A}_F / F$ meets $F_\infty \times \hat{\mathcal{O}}_F$ in exactly one class modulo $\mathcal{O}_F$. Translation by $\lambda \in \mathcal{O}_F$ preserves $\hat{\mathcal{O}}_F$, so each such class contains exactly one $y$ with $y_\infty \in P$, namely the one with $\lambda$ chosen so that $y_\infty - \lambda \in P$. $\square$
 
 The theorem gives a second proof of Theorem 3.2.4. The set $(F_\infty \times \hat{\mathcal{O}}_F) / \mathcal{O}_F$ fibres over the torus $F_\infty / \mathcal{O}_F$ with the compact fibre $\hat{\mathcal{O}}_F$, so it is compact. And the open neighbourhood $U \times \hat{\mathcal{O}}_F$ of 0, where $U$ is a small ball in $F_\infty$, meets $F$ only in the elements of $\mathcal{O}_F$ that lie in $U$, that is, only in 0.
 

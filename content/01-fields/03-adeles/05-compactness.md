@@ -2,7 +2,7 @@
 title: Compactness of the norm one idele classes
 nodes: []
 sources: [CF67]
-status: drafted
+status: checked
 drafted_by: writer
 reviewed_by: []
 ---
@@ -20,7 +20,7 @@ Lean: not stated yet
 $$\mu(aW) = |a|_\mathbb{A} (\pi/2)^{r_2} > |d_F|^{1/2} = \mathrm{vol}(\mathbb{A}_F / F),$$
 by Theorem 3.3.3. Thus the projection $aW \to \mathbb{A}_F / F$ is not injective, by the argument of Theorem 1.3.2: if it were injective, $\mu(aW)$ would be at most the volume of the quotient. So there are $w_1 \ne w_2$ in $W$ with $x = a w_1 - a w_2 \in F$, and $x \ne 0$. At an infinite place $v$, $|w_1 - w_2| \le 1$ in the usual absolute value, so $|x|_v \le |a_v|_v$, also for complex $v$ where both sides are squared. At a finite place, $w_1 - w_2 \in \mathcal{O}_v$, so $|x|_v \le |a_v|_v$. $\square$
 
-The constant $c_F$ is the Minkowski bound $M_F$ of Theorem 1.3.5. This is not a coincidence: for an idele with $a_v = 1$ at the infinite places, the lemma is the statement of Theorem 1.3.4 with a weaker constant.
+The constant $c_F$ is the constant $M_F$ of Theorem 1.3.5, and this is not a coincidence. Let $\mathfrak{a}$ be a nonzero ideal of $\mathcal{O}_F$, and let $c_v > 0$ for $v \mid \infty$ with $\prod_v c_v > c_F N(\mathfrak{a})$. Take the idele $a$ with $a_v = \varpi_v^{v(\mathfrak{a})}$ at the finite places and $|a_v|_v = c_v$ at the infinite places. Then $|a|_\mathbb{A} = \prod_v c_v / N(\mathfrak{a}) > c_F$. The lemma gives $x \in F^\times$ with $v(x) \ge v(\mathfrak{a})$ at the finite places, that is $x \in \mathfrak{a}$, and $|x|_v \le c_v$ at the infinite places. This is Theorem 1.3.4, with the same constant and with $\le$ in place of $<$.
 
 ### Compactness
 
@@ -66,4 +66,4 @@ Lean: not stated yet
 
 Let $a \in \mathbb{A}_F$ have the components $a_v$ for $v \in S$, and the component 0 elsewhere. Let $\delta > 0$ be small. Choose an idele $b$ with $|b_v|_v \le \delta$ for $v \in S$, $b_v = 1$ for $v \notin S \cup \{v_0\}$, and $|b_{v_0}|_{v_0}$ so large that $|b|_\mathbb{A} > c_F$. By Theorem 3.5.1 there is $y \in F^\times$ with $|y|_v \le |b_v|_v$ for all $v$. Write $y^{-1} a = z + w$ with $z \in F$ and $w \in W_C$. Then $x = y z \in F$ and $a - x = y w$. For $v \in S$ finite, $|a_v - x|_v \le |y|_v \le \delta$. For $v \in S$ infinite, $|a_v - x|_v \le C \delta$. For finite $v \notin S \cup \{v_0\}$, $|x|_v = |y w_v|_v \le 1$. With $\delta < \varepsilon / C$ this gives the claim. $\square$
 
-For $F = \mathbb{Q}$ and $v_0 = \infty$, the theorem is the Chinese remainder theorem. For $v_0 = p$, it says that $\mathbb{Z}[1/p]$ is dense in $\mathbb{R} \times \prod_{\ell \ne p} \mathbb{Z}_\ell$. The theorem fails if no place is omitted, because $F$ is discrete in $\mathbb{A}_F$. The same statement holds for the adelic points of simply connected semisimple groups, by a theorem of Kneser and Platonov. For $GL_n$ it fails, because of the determinant, and this failure is one reason why the class group appears in the theory of automorphic forms on $GL_n$.
+For $F = \mathbb{Q}$ and $v_0 = \infty$, the theorem is the Chinese remainder theorem. For $v_0 = p$, it says that $\mathbb{Z}[1/p]$ is dense in $\mathbb{R} \times \prod_{\ell \ne p} \mathbb{Z}_\ell$. The theorem fails if no place is omitted, because $F$ is discrete in $\mathbb{A}_F$. The same statement holds for the adelic points of a simply connected semisimple group $G$ that is absolutely almost simple, by a theorem of Kneser and Platonov, if $G(F_{v_0})$ is not compact. For $GL_n$ it fails, because of the determinant, and this failure is one reason why the class group appears in the theory of automorphic forms on $GL_n$.

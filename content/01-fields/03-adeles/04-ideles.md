@@ -2,7 +2,7 @@
 title: Ideles and idele classes
 nodes: []
 sources: [CF67, Neu99]
-status: drafted
+status: checked
 drafted_by: writer
 reviewed_by: []
 ---
@@ -34,7 +34,7 @@ To see that the subspace topology is different, let $p_n$ be the $n$-th prime nu
 $$|x|_\mathbb{A} = \prod_v |x_v|_v.$$
 Almost all factors are 1, so the product is finite. The map $|\cdot|_\mathbb{A} : J_F \to \mathbb{R}_{>0}$ is a continuous homomorphism. Its kernel is the group $J_F^1$ of *norm one ideles*.
 
-Lean: `NumberField.AdeleRing.norm_apply_of_isUnit`, from Mathlib
+Lean: `NumberField.AdeleRing.norm_apply_of_isUnit`, from Mathlib, and `Langlands.Tate.continuous_ideleNorm` for the continuity
 
 By Theorem 2.2.10, the diagonal embedding $F^\times \to J_F$ has its image in $J_F^1$.
 
@@ -48,7 +48,7 @@ Lean: not stated yet
 
 Lean: `NumberField.IdeleClassGroup`, from Mathlib
 
-The idele class group is a locally compact Hausdorff group, because $F^\times$ is closed. It is the central object of global class field theory: Volume 3 constructs a surjective homomorphism $C_F \to \mathrm{Gal}(F^{ab} / F)$ with kernel the connected component of 1.
+The idele class group is a locally compact Hausdorff group, because $F^\times$ is closed. It is the central object of global class field theory: Volume 3, Chapter 7, constructs a surjective homomorphism $C_F \to \mathrm{Gal}(F^{ab} / F)$ with kernel the connected component of 1.
 
 **Proposition 3.4.6 (splitting off the norm).** The norm $|\cdot|_\mathbb{A}$ induces a continuous surjective homomorphism $C_F \to \mathbb{R}_{>0}$ with kernel $C_F^1$, and
 $$C_F \cong C_F^1 \times \mathbb{R}_{>0}$$
@@ -79,8 +79,8 @@ Lean: not stated yet
 
 The exact sequence shows that the idele class group contains both invariants of Chapter 1: the class group is a quotient of $C_F$, and the unit group appears through the subgroup $U_F / \mathcal{O}_F^\times$. More generally, for a finite set $S$ of places containing the infinite ones, the same proof gives
 $$1 \to \mathcal{O}_{F,S}^\times \to \prod_{v \in S} F_v^\times \times \prod_{v \notin S} \mathcal{O}_v^\times \to C_F \to \mathrm{Cl}_{F,S} \to 1,$$
-where $\mathcal{O}_{F,S}$ is the ring of $S$-integers and $\mathrm{Cl}_{F,S}$ its class group. Replacing $\mathcal{O}_v^\times$ by the subgroups $U_v^{(i)}$ at finitely many places gives the ray class groups, which Volume 3 uses for the classical form of class field theory.
+where $\mathcal{O}_{F,S}$ is the ring of $S$-integers and $\mathrm{Cl}_{F,S}$ its class group. Replacing $\mathcal{O}_v^\times$ by the subgroups $U_v^{(i)}$ at finitely many places gives the ray class groups, which Volume 3, Chapter 7, uses for the classical form of class field theory.
 
 **Example 3.4.8 (the ideles of $\mathbb{Q}$).** For $F = \mathbb{Q}$ the class group is trivial, and $\mathcal{O}_\mathbb{Q}^\times = \{\pm 1\}$. Thus
 $$J_\mathbb{Q} = \mathbb{Q}^\times \cdot (\mathbb{R}_{>0} \times \hat{\mathbb{Z}}^\times), \qquad \mathbb{Q}^\times \cap (\mathbb{R}_{>0} \times \hat{\mathbb{Z}}^\times) = \{1\},$$
-and $C_\mathbb{Q} \cong \mathbb{R}_{>0} \times \hat{\mathbb{Z}}^\times$. The norm one part is $C_\mathbb{Q}^1 \cong \hat{\mathbb{Z}}^\times = \varprojlim (\mathbb{Z}/m\mathbb{Z})^\times$, which is the Galois group of $\mathbb{Q}(\zeta_m)$ for all $m$ together, by Theorem 1.5.3. This is the reciprocity law of $\mathbb{Q}$ in adelic form.
+and $C_\mathbb{Q} \cong \mathbb{R}_{>0} \times \hat{\mathbb{Z}}^\times$. The norm one part is $C_\mathbb{Q}^1 \cong \hat{\mathbb{Z}}^\times = \varprojlim (\mathbb{Z}/m\mathbb{Z})^\times$, which is the Galois group of $\mathbb{Q}(\zeta_m)$ for all $m$ together, by Theorem 1.5.3. By the Kronecker-Weber theorem (Volume 3, Theorem 7.5.3), these fields together give the maximal abelian extension $\mathbb{Q}^{ab}$. Thus $C_\mathbb{Q}^1 \cong \mathrm{Gal}(\mathbb{Q}^{ab} / \mathbb{Q})$. This is the reciprocity law of $\mathbb{Q}$ in adelic form.
