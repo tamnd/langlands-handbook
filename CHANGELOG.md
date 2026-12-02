@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.5.4 (2026-12-02)
+
 ### Added
 
 - Add Chapter 7 of Volume 8, on the first steps towards stabilization: stable conjugacy, kappa-orbital integrals, endoscopy and transfer for SL(2), the fundamental lemma for the unit element of SL(2), the stabilization of the regular elliptic part and the multiplicity formula of Labesse and Langlands.
@@ -14,6 +16,8 @@ Each release has a section. The newest release is first.
 - Add Chapter 3 of Volume 8, on the trace formula of Arthur for GL(2): Eisenstein series and their constant terms, the spectral decomposition, the truncation operator and the relation of Maass and Selberg, the geometric and spectral sides of the truncated kernel, and Selberg's trace formula and Weyl's law for the modular surface.
 - Add Chapter 2 of Volume 8, on the trace formula for GL(2) and the global Jacquet-Langlands correspondence: the adelic quotients, the theorem of Fujisaki, a simple trace formula, the matching of orbital integrals, the comparison and the theorem of Eichler on Brandt matrices.
 - Start Volume 8, The trace formula, with Chapter 1 on the Selberg trace formula for compact quotients.
+
+### Fixed
 
 - Fix `lhb number` for a statement title with parentheses nested two deep, such as Definition 1.5.36 of Volume 4. Before the fix it skipped the statement and gave the later statements of the section the wrong numbers.
 - Fix two errors in Volume 8, Chapter 2: the weight of the weighted orbital integrals in the sketch of Theorem 2.3.8 is now invariant under the torus, and Tate's thesis is now cited as Volume 3, Chapter 5.
