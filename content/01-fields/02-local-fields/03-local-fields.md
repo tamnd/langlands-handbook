@@ -1,14 +1,14 @@
 ---
 title: Local fields
 nodes: []
-sources: [Ser79]
-status: drafted
+sources: [Neu99, Ser79]
+status: checked
 drafted_by: writer
 reviewed_by: []
 ---
 ## Local fields
 
-This section defines local fields and describes the multiplicative group of a nonarchimedean local field. We follow [Neu99], Chapter II, Section 5, and [Ser79], Chapters II and XIV.
+This section defines local fields and describes the multiplicative group of a nonarchimedean local field. We follow [Neu99], Chapter II, Section 5, and [Ser79], Chapter II.
 
 ### Definition and classification
 
@@ -25,7 +25,7 @@ Conversely each of these fields is a local field. The topology of a local field 
 
 Lean: not stated yet
 
-*Proof sketch.* The converse follows from Proposition 2.3.3 below. For the main statement, a Haar measure $\mu$ on $K$ gives the function $|a| = \mu(aU) / \mu(U)$, where $U$ is a compact neighbourhood of 0. This function is an absolute value, or a power of one, and it defines the topology. If it is archimedean, $K$ contains $\mathbb{R}$ and is $\mathbb{R}$ or $\mathbb{C}$. If it is nonarchimedean, local compactness forces the valuation to be discrete and the residue field to be finite. If $K$ has characteristic 0, it contains $\mathbb{Q}$, the closure of $\mathbb{Q}$ is $\mathbb{Q}_p$ for some $p$ by Theorem 2.1.6, and $K$ is finite over $\mathbb{Q}_p$ by local compactness. If $K$ has characteristic $p$, the Teichmüller lift of Theorem 2.3.4 gives a copy of the residue field $\mathbb{F}_q$ in $K$, and a uniformizer $t$ gives $K = \mathbb{F}_q((t))$. See [Neu99], Chapter II, Proposition 5.2, and [CF67], Chapter II, Section 10. $\square$
+*Proof sketch.* The converse follows from Proposition 2.3.3 below. For the main statement, a Haar measure $\mu$ on $K$ gives the function $|a| = \mu(aU) / \mu(U)$, where $U$ is a compact neighbourhood of 0. This function is an absolute value, or a power of one, and it defines the topology. If it is archimedean, $K$ contains $\mathbb{R}$ and is $\mathbb{R}$ or $\mathbb{C}$. If it is nonarchimedean, local compactness forces the valuation to be discrete and the residue field to be finite. If $K$ has characteristic 0, it contains $\mathbb{Q}$. The residue characteristic $p$ satisfies $|p| < 1$, so the restriction to $\mathbb{Q}$ is equivalent to $|\cdot|_p$ by Theorem 2.1.6, and the closure of $\mathbb{Q}$ is $\mathbb{Q}_p$. Then $K$ is finite over $\mathbb{Q}_p$, because a locally compact normed vector space over $\mathbb{Q}_p$ is finite dimensional. If $K$ has characteristic $p$, the Teichmüller lift of Theorem 2.3.4 gives a copy of the residue field $\mathbb{F}_q$ in $K$, and a uniformizer $t$ gives $K = \mathbb{F}_q((t))$. See [Neu99], Chapter II, Section 5, for the fields that are complete for a discrete valuation with a finite residue field. $\square$
 
 From now on in this section, $K$ is a nonarchimedean local field. We use the notation of Volume 0, Chapter 3: the ring of integers $\mathcal{O}_K$, its maximal ideal $\mathfrak{p}_K$, a uniformizer $\varpi$, the residue field $k = \mathcal{O}_K / \mathfrak{p}_K$ with $q$ elements, the normalized valuation $v_K : K^\times \to \mathbb{Z}$, and the normalized absolute value $|x|_K = q^{-v_K(x)}$. The characteristic of $k$ is a prime $p$, and $q$ is a power of $p$.
 
@@ -45,7 +45,7 @@ Lean: not stated yet
 
 *Proof.* The polynomial $X^q - X$ has $q$ distinct roots in $k$, and each root is simple, because the derivative is $-1$ in $k$. By Theorem 2.2.3, each root $a$ lifts to a unique root $\omega(a)$ of $X^q - X$ in $\mathcal{O}_K$. Distinct elements of $k$ have distinct lifts, so $X^q - X$ has $q$ roots in $\mathcal{O}_K$, and these are $0$ and the group $\mu_{q-1}$. Multiplicativity follows from uniqueness, because $\omega(a)\omega(b)$ is a root of $X^q - X$ that lifts $ab$. $\square$
 
-A second construction is $\omega(a) = \lim_{n} \tilde a^{q^n}$ for any lift $\tilde a$ of $a$. The sequence converges because $x \equiv y \pmod{\mathfrak{p}^m}$ implies $x^q \equiv y^q \pmod{\mathfrak{p}^{m+1}}$. This construction works also when $K$ has characteristic $p$.
+A second construction is $\omega(a) = \lim_{n} \tilde a^{q^n}$ for any lift $\tilde a$ of $a$. The sequence converges because, for $m \ge 1$, $x \equiv y \pmod{\mathfrak{p}_K^m}$ implies $x^q \equiv y^q \pmod{\mathfrak{p}_K^{m+1}}$. Indeed, write $x = y + z$. In the binomial expansion of $(y + z)^q$, the middle coefficients are divisible by $p \in \mathfrak{p}_K$, and $z^q \in \mathfrak{p}_K^{qm} \subset \mathfrak{p}_K^{m+1}$. Since $\tilde a^q \equiv \tilde a \pmod{\mathfrak{p}_K}$, induction gives $\tilde a^{q^{n+1}} \equiv \tilde a^{q^n} \pmod{\mathfrak{p}_K^{n+1}}$. This construction works also when $K$ has characteristic $p$.
 
 ### The unit filtration
 
@@ -88,8 +88,8 @@ $$K^\times \cong \mathbb{Z} \times \mathbb{Z}/(q-1)\mathbb{Z} \times \mathbb{Z}/
 
 Lean: not stated yet
 
-*Proof sketch.* The estimate $v_p(n!) = (n - s_p(n))/(p - 1)$, where $s_p(n)$ is the sum of the digits of $n$ in base $p$, shows that $v_K(x^n / n!) - v_K(x) \ge (n - 1)(i - e/(p-1)) > 0$ for $v_K(x) = i$ and $n \ge 2$. Thus both series converge on $\mathfrak{p}_K^i$, they preserve the valuation, and the usual identities of power series show that they are inverse homomorphisms. The ideal $\mathfrak{p}_K^i$ is a free $\mathbb{Z}_p$-module of rank $d$, so $U_K^{(i)} \cong \mathbb{Z}_p^d$. The group $U_K^{(1)}$ is a finitely generated $\mathbb{Z}_p$-module, because $U_K^{(i)}$ has finite index in it. Its torsion is $\mu_{p^a}$, and its rank is $d$. See [Neu99], Chapter II, Proposition 5.5 and Proposition 5.7. $\square$
+*Proof sketch.* The estimate $v_p(n!) = (n - s_p(n))/(p - 1)$, where $s_p(n)$ is the sum of the digits of $n$ in base $p$, gives $v_p(n!) \le (n-1)/(p-1)$, because $s_p(n) \ge 1$. Thus $v_K(x^n / n!) - v_K(x) = (n-1)i - e\,v_p(n!) \ge (n - 1)(i - e/(p-1)) > 0$ for $v_K(x) = i$ and $n \ge 2$. Since $v_p(n) \le v_p(n!)$, the same bound holds for $v_K(x^n / n) - v_K(x)$. Thus both series converge on $\mathfrak{p}_K^i$, they preserve the valuation, and the usual identities of power series show that they are inverse homomorphisms. The ideal $\mathfrak{p}_K^i$ is a free $\mathbb{Z}_p$-module of rank $d$, so $U_K^{(i)} \cong \mathbb{Z}_p^d$. The group $U_K^{(1)}$ is a finitely generated $\mathbb{Z}_p$-module, because $U_K^{(i)}$ has finite index in it. Its torsion is $\mu_{p^a}$, and its rank is $d$. See [Neu99], Chapter II, Section 5. $\square$
 
 **Example 2.3.10 (the units of $\mathbb{Q}_p$).** Let $K = \mathbb{Q}_p$. Then $e = 1$, $d = 1$ and $q = p$. For odd $p$, there are no $p$-th roots of unity in $\mathbb{Q}_p$, since $\mathbb{Q}_p(\zeta_p)$ has degree $p - 1$ over $\mathbb{Q}_p$ by Exercise 3 of Section 2.6, and $1 + p\mathbb{Z}_p \cong \mathbb{Z}_p$ through the logarithm. Thus $\mathbb{Q}_p^\times \cong \mathbb{Z} \times \mathbb{Z}/(p-1) \times \mathbb{Z}_p$, and $\mathbb{Q}_p^\times / (\mathbb{Q}_p^\times)^2$ has order 4. For $p = 2$, we have $1 + 2 \mathbb{Z}_2 = \{\pm 1\} \times (1 + 4 \mathbb{Z}_2)$ and $1 + 4\mathbb{Z}_2 \cong \mathbb{Z}_2$. Thus $\mathbb{Q}_2^\times \cong \mathbb{Z} \times \mathbb{Z}/2 \times \mathbb{Z}_2$, and $\mathbb{Q}_2^\times / (\mathbb{Q}_2^\times)^2$ has order 8, with representatives $\pm 1, \pm 5, \pm 2, \pm 10$.
 
-In characteristic $p$ the logarithm does not exist, and $U_K^{(1)}$ is a product of countably many copies of $\mathbb{Z}_p$ ([Neu99], Chapter II, Proposition 5.3). Thus $K^\times / (K^\times)^p$ is infinite. This is one reason why some arguments of Volume 3 need a separate treatment in characteristic $p$.
+In characteristic $p$ the logarithm does not exist, and $U_K^{(1)}$ is a product of countably many copies of $\mathbb{Z}_p$ ([Neu99], Chapter II, Section 5). Thus $K^\times / (K^\times)^p$ is infinite. This is one reason why some arguments of Volume 3 need a separate treatment in characteristic $p$.

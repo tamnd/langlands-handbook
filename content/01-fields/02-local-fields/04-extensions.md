@@ -1,8 +1,8 @@
 ---
 title: Extensions of local fields
 nodes: []
-sources: [Ser79]
-status: drafted
+sources: [Neu99, Ser79]
+status: checked
 drafted_by: writer
 reviewed_by: []
 ---
@@ -31,7 +31,7 @@ The extension $L / K$ is *unramified* if $e = 1$, *totally ramified* if $e = n$,
 
 Lean: not stated yet
 
-*Proof.* Let $L = K(\zeta)$ with $\zeta$ a primitive $(q^n - 1)$-th root of unity, and let $g$ be the minimal polynomial of $\zeta$ over $K$. It lies in $\mathcal{O}_K[X]$ by Corollary 2.2.5, and it divides $X^{q^n - 1} - 1$. The reduction of $X^{q^n - 1} - 1$ is separable over $k$, because $q^n - 1$ is prime to $p$. Thus $\bar g$ is separable. It is irreducible: a factorization of $\bar g$ into coprime factors would lift to a factorization of $g$ by Theorem 2.2.4. Thus $[L : K] = \deg \bar g = [k(\bar\zeta) : k]$. The element $\bar\zeta$ has order $q^n - 1$ in $l^\times$, so $k(\bar\zeta) = k_n$. Thus $[L : K] = n \le f(L/K)$, and $ef = n$ gives $e = 1$ and $f = n$. So $L$ is unramified of degree $n$.
+*Proof.* Let $L = K(\zeta)$ with $\zeta$ a primitive $(q^n - 1)$-th root of unity, and let $g$ be the minimal polynomial of $\zeta$ over $K$. It divides $X^{q^n - 1} - 1$, so its roots are roots of unity, and its constant term has absolute value 1. Thus $g \in \mathcal{O}_K[X]$ by Corollary 2.2.5. The reduction of $X^{q^n - 1} - 1$ is separable over $k$, because $q^n - 1$ is prime to $p$. Thus $\bar g$ is separable. It is irreducible: since $\bar g$ is separable, a factorization of $\bar g$ into two factors of positive degree has coprime factors, and it would lift to a factorization of $g$ by Theorem 2.2.4. Thus $[L : K] = \deg \bar g = [k(\bar\zeta) : k]$. The element $\bar\zeta$ has order $q^n - 1$ in $l^\times$, so $k(\bar\zeta) = k_n$. Thus $[L : K] = n \le f(L/K)$, and $ef = n$ gives $e = 1$ and $f = n$. So $L$ is unramified of degree $n$.
 
 Conversely let $L'$ be an unramified extension of degree $n$. Its residue field has $q^n$ elements, so $L'$ contains $\mu_{q^n - 1}$ by Theorem 2.3.4. Thus $L' \supset K(\mu_{q^n - 1}) = L$, and both have degree $n$, so $L' = L$. This proves part 1, and part 3 follows: a subfield of $K_n$ is unramified, because $e$ is multiplicative in towers, and an unramified $L$ of degree $m$ is $K_m$.
 
@@ -57,7 +57,7 @@ Lean: `Polynomial.IsEisensteinAt.irreducible`, from Mathlib, for the irreducibil
 
 *Proof.* Let $g$ be an Eisenstein polynomial of degree $e$, $\pi$ a root of $g$ in $\bar K$, and $L = K(\pi)$ of degree $m \le e$. Let $w = v_L / e(L/K)$ be the valuation of $L$ that extends $v_K$. In the equation $\pi^e = -(a_{e-1} \pi^{e-1} + \dots + a_0)$, the term $a_0$ has $w(a_0) = 1$, and the terms $a_i \pi^i$ with $1 \le i < e$ have $w(a_i \pi^i) \ge 1 + i\,w(\pi) > 1$ if $w(\pi) > 0$. The left side has $w(\pi^e) = e\,w(\pi)$. If $w(\pi) \le 0$ the left side dominates, which is impossible. Thus $w(\pi) > 0$, the right side has $w = 1$, and $w(\pi) = 1/e$. Hence $e(L/K) \ge e \ge m$. Since $e(L/K) \le m$, we get $m = e = e(L/K)$, $g$ is irreducible, and $v_L(\pi) = 1$. By Theorem 2.4.1 with $f = 1$ and $\omega_1 = 1$, the elements $1, \pi, \dots, \pi^{e-1}$ form a basis of $\mathcal{O}_L$ over $\mathcal{O}_K$.
 
-Conversely let $L / K$ be totally ramified of degree $e$, and let $g$ be the minimal polynomial of $\varpi_L$. Its roots are the conjugates of $\varpi_L$ in $\bar K$, and each has valuation $w = 1/e$, by Theorem 2.2.7. The coefficients of $g$ are elementary symmetric functions of the roots, so $a_i \in \mathfrak{p}_K$, and $a_0 = \pm N_{L/K}(\varpi_L)$ has $v_K(a_0) = 1$. Thus $g$ is Eisenstein. Its degree is $[K(\varpi_L) : K] \ge e(K(\varpi_L)/K) = e$, so $L = K(\varpi_L)$. $\square$
+Conversely let $L / K$ be totally ramified of degree $e$, and let $w$ be the valuation of $\bar K$ that extends $v_K$. Then $w(\varpi_L) = 1/e$, so $e(K(\varpi_L)/K) \ge e$. Thus $[K(\varpi_L) : K] \ge e = [L : K]$, and $L = K(\varpi_L)$. Let $g$ be the minimal polynomial of $\varpi_L$, of degree $e$. Its roots are the conjugates $\sigma(\varpi_L)$ in $\bar K$. Each has $w(\sigma(\varpi_L)) = 1/e$, because $x \mapsto w(\sigma(x))$ is a valuation of $L$ that extends $v_K$, and it is equal to $w$ on $L$ by the uniqueness in Theorem 2.2.7. The coefficients of $g$ are, up to sign, elementary symmetric functions of the roots, so $a_i \in \mathfrak{p}_K$, and $a_0 = \pm N_{L/K}(\varpi_L)$ has $w(a_0) = 1$. Thus $g$ is Eisenstein. $\square$
 
 ### Tamely ramified extensions
 
@@ -69,8 +69,8 @@ Lean: not stated yet
 
 Let $L / K$ be tamely ramified, with $T$ the maximal unramified subextension. Then $L = T(\varpi_T^{1/e})$ for a uniformizer $\varpi_T$ of $T$, by Theorem 2.4.5 applied to $L / T$. The compositum of all tamely ramified extensions is the *maximal tamely ramified extension* $K^t$. If $K$ contains $\mu_e$, then $K(\varpi_K^{1/e}) / K$ is Galois with group $\mu_e$. In general one has
 $$K^t = \bigcup_{p \nmid e} K^{ur}(\varpi_K^{1/e}), \qquad \mathrm{Gal}(K^t / K^{ur}) \cong \prod_{\ell \ne p} \mathbb{Z}_\ell(1),$$
-where $\mathbb{Z}_\ell(1) = \varprojlim_n \mu_{\ell^n}$. The Frobenius acts on this group by $\zeta \mapsto \zeta^q$. Volume 3, Chapter 1, uses this description to define the Weil group.
+where $\mathbb{Z}_\ell(1) = \varprojlim_n \mu_{\ell^n}$. A lift of the Frobenius acts on this group by conjugation, as $\zeta \mapsto \zeta^q$. Volume 3, Chapter 1, defines the Weil group with the Frobenius of $K^{ur}$, and Volume 6, Chapter 2, uses this description of the tame quotient of the inertia group for the monodromy theorem.
 
 **Example 2.4.6 (the cyclotomic extensions of $\mathbb{Q}_p$).** Let $p$ be odd and $K = \mathbb{Q}_p(\zeta_p)$. The polynomial $\Phi_p(X + 1)$ is Eisenstein, because $\Phi_p(X+1) \equiv X^{p-1} \pmod p$ and its constant term is $\Phi_p(1) = p$. Thus $K / \mathbb{Q}_p$ is totally ramified of degree $p - 1$, and $\zeta_p - 1$ is a uniformizer. This is the local form of Theorem 1.5.4. The extension is tame, and $K = \mathbb{Q}_p((-p)^{1/(p-1)})$ (Volume 3, Exercise 2 of Section 2.6). For $m$ prime to $p$, the extension $\mathbb{Q}_p(\zeta_m)$ is unramified of degree equal to the order of $p$ modulo $m$, by Theorem 2.4.2.
 
-The extensions with $p \mid e$ are *wildly ramified*. They are much more complicated. Their study uses the higher ramification groups, see [Ser79], Chapter IV. For $K = \mathbb{Q}_p$, all the wild ramification of the abelian extensions comes from the fields $\mathbb{Q}_p(\zeta_{p^k})$, by local class field theory.
+The extensions with $p \mid e$ are *wildly ramified*. They are much more complicated. Their study uses the higher ramification groups, see [Ser79], Chapter IV. For $K = \mathbb{Q}_p$, all the wild ramification of the abelian extensions comes from the fields $\mathbb{Q}_p(\zeta_{p^k})$, by the local Kronecker-Weber theorem, a consequence of local class field theory (Volume 3, Chapter 2).

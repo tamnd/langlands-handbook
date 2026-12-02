@@ -7,6 +7,7 @@ Each release has a section. The newest release is first.
 ### Changed
 
 - Volume 1, Chapter 1 checked: Exercise 1 now uses a polynomial that is Eisenstein at 3, the sources of five sections now cite [Neu99], and the proofs of Proposition 1.1.1, Theorem 1.4.1, Theorem 1.4.6 and Theorem 1.5.4 have the missing steps.
+- Volume 1, Chapter 2 checked: the proof of Corollary 2.2.5 now handles a constant second factor, Exercise 3 now treats $p = 2$ with $\Phi_4$, the proofs of Theorems 2.2.8, 2.4.4 and 2.5.7 have the missing steps, and uncertain proposition numbers of [Neu99] and [CF67] are replaced by section references.
 
 ## v0.5.4 (2026-12-02)
 
