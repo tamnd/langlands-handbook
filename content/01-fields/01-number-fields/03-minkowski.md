@@ -2,7 +2,7 @@
 title: The class number and the unit theorem
 nodes: []
 sources: [Neu99]
-status: drafted
+status: checked
 drafted_by: writer
 reviewed_by: []
 ---
@@ -18,7 +18,7 @@ Let $V$ be a real vector space of dimension $n$. A *lattice* in $V$ is a subgrou
 
 Lean: not stated yet
 
-*Proof.* A lattice is discrete, because in the coordinates of a basis that extends $v_1, \dots, v_m$, it is $\mathbb{Z}^m \times 0$. Conversely, let $\Gamma$ be discrete, and let $V_0$ be the subspace that $\Gamma$ spans. Choose a basis $v_1, \dots, v_m$ of $V_0$ in $\Gamma$, and let $\Gamma_0 = \sum \mathbb{Z} v_i$. Each element of $\Gamma$ is in $\Gamma_0 + P_0$, where $P_0$ is the bounded set $\{\sum x_i v_i : 0 \le x_i < 1\}$. A discrete subgroup meets a bounded set in a finite set, so $\Gamma / \Gamma_0$ is finite, of order $q$ say. Then $q \Gamma \subset \Gamma_0$, so $\Gamma \subset \frac{1}{q} \Gamma_0$, and $\Gamma$ is a subgroup of a free group of rank $m$ that contains a free group of rank $m$. Thus $\Gamma$ is a lattice of rank $m$. Finally $V / \Gamma \cong V_0 / \Gamma \times V / V_0$, and this is compact if and only if $V = V_0$. $\square$
+*Proof.* A lattice is discrete, because in the coordinates of a basis that extends $v_1, \dots, v_m$, it is $\mathbb{Z}^m \times 0$. Conversely, let $\Gamma$ be discrete, and let $V_0$ be the subspace that $\Gamma$ spans. Choose a basis $v_1, \dots, v_m$ of $V_0$ in $\Gamma$, and let $\Gamma_0 = \sum \mathbb{Z} v_i$. Each element of $\Gamma$ is in $\Gamma_0 + P_0$, where $P_0$ is the bounded set $\{\sum x_i v_i : 0 \le x_i < 1\}$. A discrete subgroup meets a bounded set in a finite set, so $\Gamma / \Gamma_0$ is finite, of order $q$ say. Then $q \Gamma \subset \Gamma_0$, so $\Gamma \subset \frac{1}{q} \Gamma_0$, and $\Gamma$ is a subgroup of a free group of rank $m$ that contains a free group of rank $m$. Thus $\Gamma$ is free of rank $m$. A basis of $\Gamma$ has $m$ elements and spans $V_0$, which has dimension $m$, so its elements are linearly independent. Thus $\Gamma$ is a lattice of rank $m$. Finally choose a complement $W$ of $V_0$ in $V$. Then $V / \Gamma \cong V_0 / \Gamma \times W$. The factor $V_0 / \Gamma$ is compact, because it is the image of the closure of $P_0$. Thus $V / \Gamma$ is compact if and only if $W = 0$, that is, $V = V_0$. $\square$
 
 **Theorem 1.3.2 (Minkowski's lattice point theorem).** Let $\Gamma$ be a complete lattice in $V$ and $X \subset V$ a convex set that is symmetric about $0$. If $\mu(X) > 2^n \mathrm{vol}(V/\Gamma)$, then $X$ contains a nonzero point of $\Gamma$.
 
@@ -80,15 +80,15 @@ Lean: `NumberField.abs_discr_gt_two`, from Mathlib
 
 Section 1.4 shows that a prime number $p$ is ramified in $F$ if and only if $p$ divides $d_F$. Thus each number field other than $\mathbb{Q}$ has a ramified prime. Hermite also proved that there are only finitely many number fields with a given discriminant ([Neu99], Chapter III, Section 2).
 
-**Example 1.3.7 (class numbers of small fields).** For $F = \mathbb{Q}(i)$ we have $r_2 = 1$ and $d_F = -4$, so $M_F = 4/\pi < 2$. Each class contains the ideal $\mathcal{O}_F$, and $h_F = 1$. For $F = \mathbb{Q}(\sqrt{-5})$ we have $d_F = -20$ and $M_F = (2/\pi) \sqrt{20} < 3$. The only ideals of norm at most 2 are $\mathcal{O}_F$ and the ideal $\mathfrak{p}$ of Example 1.2.7, which is not principal. Thus $h_F = 2$.
+**Example 1.3.7 (class numbers of small fields).** For $F = \mathbb{Q}(i)$ we have $r_2 = 1$ and $d_F = -4$, so $M_F = 4/\pi < 2$. Each class contains an integral ideal of norm 1, and the only such ideal is $\mathcal{O}_F$. Thus $h_F = 1$. For $F = \mathbb{Q}(\sqrt{-5})$ we have $d_F = -20$ and $M_F = (2/\pi) \sqrt{20} < 3$. An ideal of norm 2 is a prime above 2. By Example 1.2.7, $2 \mathcal{O}_F = \mathfrak{p}^2$, so $\mathfrak{p}$ is the only prime above 2. Thus the only ideals of norm at most 2 are $\mathcal{O}_F$ and $\mathfrak{p}$. The ideal $\mathfrak{p}$ is not principal. Thus $h_F = 2$.
 
 ### The unit theorem
 
-The *roots of unity* in $F$ form a group $\mu(F)$. It is finite, because a root of unity of order $m$ has degree $\varphi(m)$ over $\mathbb{Q}$, and $\varphi(m) \le n$ holds only for finitely many $m$. A finite subgroup of the multiplicative group of a field is cyclic, so $\mu(F)$ is cyclic.
+The *roots of unity* in $F$ form a group $\mu(F)$. It is finite by Lemma 1.3.8 below, because a root of unity $\zeta$ is in $\mathcal{O}_F$ and $|\sigma(\zeta)| = 1$ for all $\sigma$. A finite subgroup of the multiplicative group of a field is cyclic, so $\mu(F)$ is cyclic.
 
 **Lemma 1.3.8 (bounded integers).** For each $c > 0$, the set of $\alpha \in \mathcal{O}_F$ with $|\sigma(\alpha)| \le c$ for all embeddings $\sigma$ is finite. An element $\alpha \in \mathcal{O}_F$ with $|\sigma(\alpha)| = 1$ for all $\sigma$ is a root of unity.
 
-Lean: not stated yet
+Lean: `NumberField.Embeddings.finite_of_norm_le` and `NumberField.Embeddings.pow_eq_one_of_norm_eq_one`, from Mathlib
 
 *Proof.* The polynomial $\prod_\sigma (X - \sigma(\alpha))$ has integer coefficients by Lemma 1.1.3. Its $k$-th coefficient is bounded by $\binom{n}{k} c^k$. There are finitely many such polynomials, and each has at most $n$ roots. For the second claim, all the powers of $\alpha$ satisfy the same bound with $c = 1$, so they lie in a finite set. Thus $\alpha^a = \alpha^b$ for some $a < b$, and $\alpha$ is a root of unity. $\square$
 
@@ -110,7 +110,7 @@ The image is complete. Fix an infinite place $v_0$ and a number $t > (2/\pi)^{r_
 
 Number the infinite places $v_1, \dots, v_{r+1}$. For each $i \le r$ choose a unit $u_i$ with $|u_i|_v < 1$ for $v \ne v_i$. Let $A$ be the $r \times r$ matrix with entries $a_{ik} = \log |u_i|_{v_k}$ for $i, k \le r$. Its entries off the diagonal are negative. The sum of the entries of row $i$ is $-\log |u_i|_{v_{r+1}} > 0$, because the full row of $\lambda(u_i)$ has sum 0. Such a matrix is invertible. Indeed, let $Ax = 0$ with $x \ne 0$, and choose $k$ with $|x_k|$ maximal, and $x_k > 0$ after a change of sign. Then
 $$0 = \sum_j a_{kj} x_j \ge a_{kk} x_k + \sum_{j \ne k} a_{kj} x_k = x_k \sum_j a_{kj} > 0,$$
-because $a_{kj} < 0$ and $x_j \le x_k$ for $j \ne k$. This is a contradiction. Thus $\lambda(u_1), \dots, \lambda(u_r)$ are linearly independent, and they span $H$.
+because $a_{kj} < 0$ and $x_j \le x_k$ for $j \ne k$. This is a contradiction. Thus $\lambda(u_1), \dots, \lambda(u_r)$ are linearly independent. Indeed, the projection of $H$ to the first $r$ coordinates is an isomorphism, and it maps $\lambda(u_i)$ to row $i$ of $A$. So these $r$ vectors span $H$, and the lattice $\lambda(\mathcal{O}_F^\times)$ is complete.
 
 The structure. The group $\mathcal{O}_F^\times / \mu(F)$ is isomorphic to a lattice of rank $r$, so it is free of rank $r$. Lifts $\varepsilon_1, \dots, \varepsilon_r$ of a basis are fundamental units. $\square$
 
@@ -118,6 +118,6 @@ The structure. The group $\mathcal{O}_F^\times / \mu(F)$ is isomorphic to a latt
 
 Lean: `NumberField.Units.regulator`, from Mathlib
 
-The class number and the regulator appear together in the residue of the Dedekind zeta function at $s = 1$. This is the analytic class number formula. Tate's thesis proves it with the adelic methods of Chapter 3, and Volume 3 treats the local part of Tate's thesis.
+The class number and the regulator appear together in the residue of the Dedekind zeta function at $s = 1$. This is the analytic class number formula. Tate's thesis proves it with the adelic methods of Chapter 3. Volume 3, Chapter 5, gives this proof.
 
 **Example 1.3.11 (units of quadratic fields).** Let $F$ be imaginary quadratic. Then $r_1 = 0$ and $r_2 = 1$, so $r = 0$, and $\mathcal{O}_F^\times = \mu(F)$. This group is $\{\pm 1\}$, except for $\mathbb{Q}(i)$, where it has order 4, and $\mathbb{Q}(\sqrt{-3})$, where it has order 6. Let $F = \mathbb{Q}(\sqrt d)$ be real quadratic. Then $r = 1$ and $\mathcal{O}_F^\times = \{\pm \varepsilon^a : a \in \mathbb{Z}\}$ for a unique fundamental unit $\varepsilon > 1$. For $d = 2$ the unit is $1 + \sqrt 2$, and for $d = 5$ it is $(1 + \sqrt 5)/2$. The units of $\mathbb{Z}[\sqrt d]$ give the solutions of Pell's equation $x^2 - d y^2 = \pm 1$.
