@@ -2,7 +2,7 @@
 title: Exercises
 nodes: []
 sources: [CF67]
-status: drafted
+status: checked
 drafted_by: writer
 reviewed_by: []
 ---
@@ -36,4 +36,4 @@ The exercises use the notation of Chapter 3. Some of them give facts that later 
 
 ## Notes and history
 
-Chevalley introduced the ideles between 1936 and 1940 to give global class field theory a form without analysis. He called them "éléments idéaux", and Hasse shortened the name. Weil introduced the adeles, first as "valuation vectors", in his work on the Riemann hypothesis for curves and on the zeta functions of number fields. Artin and Whaples characterized global fields in 1945 by the product formula for their absolute values, which is the axiomatic form of Theorem 3.3.4. Tate's thesis of 1950, published as Chapter XV of [CF67], used harmonic analysis on $\mathbb{A}_F$ and $J_F$ to prove the analytic continuation and the functional equation of Hecke L-functions. Iwasawa found the same proof independently. The proofs of Section 3.5 follow Chapter II of [CF67]. Weil's *Basic number theory* treats all global fields in this way, and it proves the same theorems for function fields with the same arguments.
+Chevalley introduced the ideles between 1936 and 1940 to give global class field theory a form without analysis. He called them "éléments idéaux", and Hasse shortened the name. Weil used the adeles of a function field in 1938, as "répartitions", to give a proof of the Riemann-Roch theorem. Artin and Whaples called the adeles "valuation vectors", and the name "adele" is due to Weil. Artin and Whaples characterized global fields in 1945 by the product formula for their absolute values, which is the axiomatic form of Theorem 3.3.4. Tate's thesis of 1950, published as Chapter XV of [CF67], used harmonic analysis on $\mathbb{A}_F$ and $J_F$ to prove the analytic continuation and the functional equation of Hecke L-functions. Iwasawa found the same proof independently. The proofs of Section 3.5 follow Chapter II of [CF67]. Weil's *Basic number theory* treats all global fields in this way, and it proves the same theorems for function fields with the same arguments.

@@ -8,6 +8,7 @@ Each release has a section. The newest release is first.
 
 - Volume 1, Chapter 1 checked: Exercise 1 now uses a polynomial that is Eisenstein at 3, the sources of five sections now cite [Neu99], and the proofs of Proposition 1.1.1, Theorem 1.4.1, Theorem 1.4.6 and Theorem 1.5.4 have the missing steps.
 - Volume 1, Chapter 2 checked: the proof of Corollary 2.2.5 now handles a constant second factor, Exercise 3 now treats $p = 2$ with $\Phi_4$, the proofs of Theorems 2.2.8, 2.4.4 and 2.5.7 have the missing steps, and uncertain proposition numbers of [Neu99] and [CF67] are replaced by section references.
+- Volume 1, Chapter 3 checked: the proof of Theorem 3.2.5 no longer says that $\mathcal{O}_F$ acts on one factor only, the remark after Theorem 3.5.1 now derives Theorem 1.3.4 with the same constant, the Kneser-Platonov theorem now has its noncompactness hypothesis, the history of the adeles is corrected, and uncertain lemma numbers of Tate's thesis are replaced by section references.
 
 ## v0.5.4 (2026-12-02)
 

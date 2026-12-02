@@ -2,13 +2,13 @@
 title: Restricted products
 nodes: []
 sources: [CF67]
-status: drafted
+status: checked
 drafted_by: writer
 reviewed_by: []
 ---
 ## Restricted products
 
-The adeles and the ideles are restricted products. This section gives the definition and the topological facts that the later sections use. We follow [CF67], Chapter II, Section 13, and Chapter XV (Tate's thesis), Section 3.1.
+The adeles and the ideles are restricted products. This section gives the definition and the topological facts that the later sections use. We follow [CF67], Chapter II, Section 13, and Chapter XV (Tate's thesis), Section 3.
 
 ### Definition
 
@@ -45,6 +45,6 @@ $$\hat G \cong \prod_v{}' (\hat G_v, H_v^\perp).$$
 
 Lean: not stated yet
 
-*Proof sketch.* Let $N$ be a neighbourhood of 1 in $S^1$ that contains no nontrivial subgroup. The set $\chi^{-1}(N)$ contains a basic open set, so it contains $H_v$ for all $v$ outside a finite set $S$. Then $\chi(H_v)$ is a subgroup of $S^1$ contained in $N$, so it is trivial. For $x \in G$, write $x = x_S \cdot x^S$ with $x_S \in \prod_{v \in S} G_v$ and $x^S \in \prod_{v \notin S} H_v$. Then $\chi(x^S) = 1$ by the continuity of $\chi$ on the compact group $\prod_{v \notin S} H_v$, since $\chi$ is trivial on the dense subgroup of elements with almost all components 1. Thus $\chi(x) = \prod_{v \in S} \chi_v(x_v)$. Conversely each element of the restricted product of the duals defines a character in this way. For the topology see [CF67], Chapter XV, Lemma 3.2.1. $\square$
+*Proof sketch.* Let $N$ be a neighbourhood of 1 in $S^1$ that contains no nontrivial subgroup. The set $\chi^{-1}(N)$ contains a basic open set, so it contains $H_v$ for all $v$ outside a finite set $S$. Then $\chi(H_v)$ is a subgroup of $S^1$ contained in $N$, so it is trivial. For $x \in G$, write $x = x_S \cdot x^S$ with $x_S \in \prod_{v \in S} G_v$ and $x^S \in \prod_{v \notin S} H_v$. Then $\chi(x^S) = 1$ by the continuity of $\chi$ on the compact group $\prod_{v \notin S} H_v$, since $\chi$ is trivial on the dense subgroup of elements with almost all components 1. Thus $\chi(x) = \prod_{v \in S} \chi_v(x_v)$. Conversely each element of the restricted product of the duals defines a character in this way. For the topology see [CF67], Chapter XV, Section 3. $\square$
 
-This proposition is the source of the factorization of Hecke characters and of automorphic representations into local components. If each $G_v$ is self-dual, with $H_v^\perp$ corresponding to $H_v$ for almost all $v$, then $G$ is self-dual. Tate's thesis, which is Chapter XV of [CF67], uses this for $G = \mathbb{A}_F$. Volume 3, Chapter 4, uses the local part of the thesis.
+This proposition is the source of the factorization of Hecke characters and of automorphic representations into local components. If each $G_v$ is self-dual, with $H_v^\perp$ corresponding to $H_v$ for almost all $v$, then $G$ is self-dual. Tate's thesis, which is Chapter XV of [CF67], uses this for $G = \mathbb{A}_F$. Volume 3, Chapter 5, gives the thesis, and Volume 3, Chapter 4, uses its local part.
