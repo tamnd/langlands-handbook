@@ -1,8 +1,8 @@
 ---
 title: Absolute values
 nodes: []
-sources: [Ser79]
-status: drafted
+sources: [Neu99]
+status: checked
 drafted_by: writer
 reviewed_by: []
 ---
@@ -62,7 +62,7 @@ Lean: `Rat.AbsoluteValue.equiv_real_or_padic`, from Mathlib
 $$|m|^k \le \sum_{i=0}^r |a_i| \, |n|^i \le (1 + k \log m / \log n) \, n \, \max(1, |n|)^{k \log m / \log n}.$$
 Take the $k$-th root and let $k \to \infty$. This gives $|m| \le \max(1, |n|)^{\log m / \log n}$. By assumption some $|m| > 1$, so $|n| > 1$ for all $n \ge 2$, by this inequality. Then the inequality reads $|m|^{1/\log m} \le |n|^{1/\log n}$, and by symmetry the two are equal. Thus $|n| = n^s$ for all $n \ge 2$, with a fixed $s > 0$, and $|\cdot|$ is equivalent to $|\cdot|_\infty$ by Proposition 2.1.5.
 
-Now assume that $|n| \le 1$ for all integers $n$. The set $\mathfrak{a} = \{n \in \mathbb{Z} : |n| < 1\}$ is an ideal of $\mathbb{Z}$, because the absolute value is nonarchimedean by Lemma 2.1.3. It is not the unit ideal, since $|1| = 1$. It is not zero, because otherwise $|n| = 1$ for all nonzero integers, and the absolute value would be trivial. It is prime, because $|ab| = |a| \, |b| < 1$ implies $|a| < 1$ or $|b| < 1$. Thus $\mathfrak{a} = p\mathbb{Z}$ for a prime $p$. An integer $a$ prime to $p$ has $|a| = 1$. Write $x \in \mathbb{Q}^\times$ as $x = p^v a / b$ with $a, b$ prime to $p$. Then $|x| = |p|^v = |x|_p^s$ with $s = -\log |p| / \log p > 0$. The absolute values $|\cdot|_p$ for different $p$ are not equivalent, because $|p|_p < 1$ and $|p|_\ell = 1$ for $\ell \ne p$. $\square$
+Now assume that $|n| \le 1$ for all integers $n$. The set $\mathfrak{a} = \{n \in \mathbb{Z} : |n| < 1\}$ is an ideal of $\mathbb{Z}$, because the absolute value is nonarchimedean by Lemma 2.1.3. It is not the unit ideal, since $|1| = 1$. It is not zero, because otherwise $|n| = 1$ for all nonzero integers, and the absolute value would be trivial. It is prime, because $|ab| = |a| \, |b| < 1$ implies $|a| < 1$ or $|b| < 1$. Thus $\mathfrak{a} = p\mathbb{Z}$ for a prime $p$. An integer $a$ prime to $p$ has $|a| = 1$. Write $x \in \mathbb{Q}^\times$ as $x = p^v a / b$ with $a, b$ prime to $p$. Then $|x| = |p|^v = |x|_p^s$ with $s = -\log |p| / \log p > 0$. The absolute values $|\cdot|_p$ for different $p$ are not equivalent, because $|p|_p < 1$ and $|p|_\ell = 1$ for $\ell \ne p$. No $|\cdot|_p$ is equivalent to $|\cdot|_\infty$, because $|p|_p < 1$ and $|p|_\infty > 1$. In both cases part 2 of Proposition 2.1.5 fails. $\square$
 
 **Proposition 2.1.7 (the product formula for $\mathbb{Q}$).** For each $x \in \mathbb{Q}^\times$, we have $|x|_p = 1$ for almost all primes $p$, and
 $$|x|_\infty \prod_p |x|_p = 1.$$
@@ -83,4 +83,4 @@ Lean: `AbsoluteValue.denseRange_algebraMap_pi`, from Mathlib
 
 The elements $z^m / (1 + z^m)$ tend to 1 for $|\cdot|_1$ and to 0 for $|\cdot|_i$ with $i \ge 2$, as $m \to \infty$. Thus for each $i$ there is $z_i \in F$ that is close to 1 for $|\cdot|_i$ and close to 0 for the others. The element $x = \sum_i a_i z_i$ has the required property if the $z_i$ are chosen close enough. $\square$
 
-For $F = \mathbb{Q}$ and the absolute values $|\cdot|_p$ for finitely many $p$, the theorem is a weak form of the Chinese remainder theorem. It does not control the denominators at the other primes. Chapter 3 proves the stronger statement for number fields, in which all the other places are controlled as well.
+For $F = \mathbb{Q}$ and the absolute values $|\cdot|_p$ for finitely many $p$, the theorem is a weak form of the Chinese remainder theorem. It does not control the denominators at the other primes. Theorem 3.5.5 proves a stronger statement for number fields, strong approximation. It omits one place $v_0$. For a finite set $S$ of places without $v_0$, it gives $x \in F$ that is close to given elements of $F_v$ for $v \in S$ and integral at all the places outside $S \cup \{v_0\}$. One place must be omitted, because $F$ is discrete in the adeles (Theorem 3.2.4).
