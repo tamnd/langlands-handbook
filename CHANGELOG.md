@@ -4,6 +4,8 @@ Each release has a section. The newest release is first.
 
 ## Unreleased
 
+## v0.5.6 (2026-12-03)
+
 ### Added
 
 - Add Volume 6 section 3.16 on the unramified pairs when p = 2: an integer of trace one, trace duality and minimal elements for tame extensions, the descent step of section 3.13 without division by 2, the norms of units for level zero, the rectifier on unramified pairs, the even level for all p, and an example over Q_2, with Exercises 58 to 62.
